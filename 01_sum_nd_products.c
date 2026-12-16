@@ -1,23 +1,24 @@
 #include <stdio.h>
-int main() {
-float num, originalNum, remainder;
-float sum = 0;
-int product =1;
-printf("ENTER AN INTEGER:");
-scanf("%d", &num);
-originalNum = num;
-if (num < 0) {
-    num=-num;
-}
-    while (num>0){
-        remainder = num%10;
-        sum += remainder;
-        product *= remainder;
-        num /= 10;
+int main()
+{
+    int num,temp,digit,sum=0;
+    long product=1;
+    printf("ENTER AN INTEGER:-\n");
+    scanf("%d",&num);
+    temp=num;
+    if (temp<0)
+    {
+        printf("ENTER A VALID NUMBER");
     }
-    printf("\nFor the number %d:\n", originalNum);
-    printf("Sum of digits = %d\n", sum);
-    printf("product of digits = %d\n", product);
-    return 0;
-
+   else{
+    while(temp>0){
+    digit=temp%10;
+    sum+=digit;
+    product*=digit;
+    temp=temp/10;
+   }
+   }
+   printf("SUM OF AN INTEGER = %d\n", sum);
+   printf("PRODUCT OF AN INTEGER = %d\n", product);
+   return 0;
 }
